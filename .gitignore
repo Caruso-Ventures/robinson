@@ -1,0 +1,25 @@
+node_modules/
+.next/
+out/
+dist/
+build/
+coverage/
+*.tsbuildinfo
+next-env.d.ts
+.DS_Store
+*.pem
+*.log
+
+# env files: commit only .env.example
+.env
+.env.*
+!.env.example
+
+# Supabase local state
+supabase/.branches
+supabase/.temp
+
+# Playwright output (later phases)
+test-results/
+playwright-report/
+.robinson-artifacts/
