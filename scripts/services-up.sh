@@ -4,6 +4,9 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
+MAILPIT_CONTAINER=robinson-mailpit
+MAILPIT_IMAGE=axllent/mailpit:latest
+
 if ! docker info >/dev/null 2>&1; then
   if command -v colima >/dev/null 2>&1; then
     echo "→ Docker isn't reachable; starting Colima…"
@@ -14,8 +17,17 @@ if ! docker info >/dev/null 2>&1; then
   fi
 fi
 
+# Mailpit catches every email the fixture site (and later, test runs) send locally.
+# Plain `docker run` rather than compose: one container, and Colima's CLI has no compose plugin.
 echo "→ Starting Mailpit…"
-docker compose up -d mailpit
+if docker container inspect "$MAILPIT_CONTAINER" >/dev/null 2>&1; then
+  docker start "$MAILPIT_CONTAINER" >/dev/null
+else
+  docker run -d --name "$MAILPIT_CONTAINER" --restart unless-stopped \
+    -p 8025:8025 -p 1025:1025 \
+    -e MP_MAX_MESSAGES=5000 -e MP_SMTP_AUTH_ACCEPT_ANY=1 -e MP_SMTP_AUTH_ALLOW_INSECURE=1 \
+    "$MAILPIT_IMAGE" >/dev/null
+fi
 
 if supabase status >/dev/null 2>&1; then
   echo "→ Supabase already running."

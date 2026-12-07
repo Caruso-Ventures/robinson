@@ -3,4 +3,4 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 supabase stop || true
-docker compose down
+docker stop robinson-mailpit >/dev/null 2>&1 || true

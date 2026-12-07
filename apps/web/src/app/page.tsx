@@ -27,7 +27,8 @@ export default function Home() {
         <CardHeader>
           <CardTitle>Local services</CardTitle>
           <CardDescription>
-            Started by <code>pnpm dev</code>. If something is down, see docs/STATUS.md.
+            Started by <code>pnpm dev</code>. If something is down, see Troubleshooting in the
+            README.
           </CardDescription>
         </CardHeader>
         <CardContent>
