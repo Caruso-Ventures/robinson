@@ -9,7 +9,10 @@ export const TEST_CARDS = {
 export type ChargeResult = { ok: true } | { ok: false; error: string };
 
 export function luhnValid(cardNumber: string): boolean {
-  const digits = cardNumber.replace(/\D/g, '');
+  return luhnValidDigits(cardNumber.replace(/\D/g, ''));
+}
+
+function luhnValidDigits(digits: string): boolean {
   if (digits.length < 12 || digits.length > 19) return false;
   let sum = 0;
   for (let i = 0; i < digits.length; i++) {
@@ -25,7 +28,7 @@ export function luhnValid(cardNumber: string): boolean {
 
 export function charge(cardNumber: string): ChargeResult {
   const digits = cardNumber.replace(/\D/g, '');
-  if (!luhnValid(digits)) return { ok: false, error: 'That card number is not valid.' };
+  if (!luhnValidDigits(digits)) return { ok: false, error: 'That card number is not valid.' };
   if (digits === TEST_CARDS.declined) return { ok: false, error: 'Your card was declined.' };
   return { ok: true };
 }
